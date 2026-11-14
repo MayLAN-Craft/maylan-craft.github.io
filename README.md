@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Maylan Craft — лендинг
 
-## Getting Started
+Одностраничный сайт приватного ванильного сервера Minecraft **Maylan Craft**.
+Next.js (App Router) + TypeScript, оформление в духе Ore UI, без UI-библиотек.
 
-First, run the development server:
+## Запуск
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Сайт откроется на http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Онлайн сервера
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+`GET /api/status` сам опрашивает сервер по протоколу Server List Ping
+(`lib/mcping.ts`, без сторонних API) и отдаёт:
 
-## Learn More
+```json
+{ "online": true, "players": { "online": 3, "max": 69 }, "version": "Paper 26.3", "checkedAt": 0 }
+```
 
-To learn more about Next.js, take a look at the following resources:
+Ответ кэшируется на CDN на 30 секунд, виджет на странице обновляется раз в 30 секунд.
+Адрес сервера задаётся переменными `MC_HOST` и `MC_PORT` (см. `.env.example`)
+и на страницу не выводится.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Деплой на Vercel
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Загрузите репозиторий на GitHub.
+2. На https://vercel.com/new импортируйте его — настройки по умолчанию подходят.
+3. По желанию задайте `MC_HOST` и `MC_PORT` в Environment Variables.
 
-## Deploy on Vercel
+## Где что лежит
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `app/page.tsx`, `app/page.module.css` — разметка и стили страницы
+- `app/globals.css` — цвета и базовые токены Ore UI
+- `lib/site.ts` — ссылки и тексты (карточки, FAQ)
+- `components/` — кнопка, виджет онлайна, фон-пейзаж
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Шрифты Minecraft и игровые текстуры не используются: заголовки набраны Tiny5,
+текст — Noto Sans, фон нарисован в SVG. Проект не связан с Mojang и Microsoft.
