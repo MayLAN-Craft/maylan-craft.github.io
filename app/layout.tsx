@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Noto_Sans, Tiny5 } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
 const body = Noto_Sans({
@@ -7,10 +8,15 @@ const body = Noto_Sans({
   subsets: ["latin", "cyrillic"],
 });
 
-const pixel = Tiny5({
+const openPixel = Tiny5({
   weight: "400",
   variable: "--font-pixel",
   subsets: ["latin", "cyrillic"],
+});
+
+const pixel = localFont({
+  src: "./Minecraft.ttf",
+  variable: "--font-pixel",
 });
 
 const description =

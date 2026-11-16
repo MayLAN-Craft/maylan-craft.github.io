@@ -93,6 +93,7 @@
   margin: 0 auto;
   padding: 72px var(--gutter) 80px;
   text-align: center;
+  position: relative;
 }
 
 .logo {
@@ -102,12 +103,15 @@
 }
 
 .splash {
-  margin-top: 14px;
+  position: absolute;
+  right: 0;
+  top: 85px;
   color: #ffe866;
   font-family: var(--font-pixel), monospace;
   font-size: clamp(22px, 4vw, 30px);
   text-shadow: 2px 2px 0 #3f3a12;
-  transform: rotate(-3deg);
+  transform: rotate(-25deg);
+  animation: splash 0.75s ease-in-out infinite alternate;
 }
 
 .lead {
@@ -437,5 +441,15 @@
 
   .lead {
     font-size: 17px;
+  }
+}
+
+@keyframes splash {
+  0% {
+    scale: 1;
+  }
+
+  100% {
+    scale: 1.5;
   }
 }
