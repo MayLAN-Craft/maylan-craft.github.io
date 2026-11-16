@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { ServerStatus } from "@/lib/mcping";
+import { fetchStatus, type ServerStatus } from "@/lib/status";
 import styles from "./OnlineStatus.module.css";
 
-const REFRESH_MS = 30_000;
+const REFRESH_MS = 60_000;
 
 function plural(n: number, one: string, few: string, many: string) {
   const mod10 = n % 10;
@@ -22,16 +22,8 @@ export function OnlineStatus() {
 
     const load = async () => {
       if (document.hidden) return;
-      try {
-        const res = await fetch("/api/status");
-        if (!res.ok) throw new Error(String(res.status));
-        const data: ServerStatus = await res.json();
-        if (!cancelled) setStatus(data);
-      } catch {
-        if (!cancelled) {
-          setStatus({ online: false, players: null, version: null, checkedAt: Date.now() });
-        }
-      }
+      const data = await fetchStatus();
+      if (!cancelled) setStatus(data);
     };
 
     load();

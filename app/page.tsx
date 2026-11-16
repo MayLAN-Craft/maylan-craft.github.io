@@ -3,6 +3,7 @@ import { OnlineStatus } from "@/components/OnlineStatus";
 import { OreButton } from "@/components/OreButton";
 import { Panorama } from "@/components/Panorama";
 import { faq, links, mechanics, pillars } from "@/lib/site";
+import logo from "@/public/logo.png";
 import styles from "./page.module.css";
 
 const nav = [
@@ -45,10 +46,8 @@ export default function Home() {
           <div className={styles.heroInner}>
             <h1 className={styles.logo}>
               <Image
-                src="/logo.png"
+                src={logo}
                 alt="Maylan Craft"
-                width={2446}
-                height={318}
                 sizes="(max-width: 760px) 92vw, 680px"
                 priority
               />
