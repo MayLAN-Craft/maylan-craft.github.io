@@ -58,6 +58,18 @@
   color: var(--text);
 }
 
+.topbarLinks .seasonLink {
+  border-color: #04070b;
+  background: #143049;
+  color: #7fd6ff;
+  box-shadow: inset 0 2px 0 rgb(127 214 255 / 0.22);
+}
+
+.topbarLinks .seasonLink:hover {
+  background: #1d4466;
+  color: #f4fbff;
+}
+
 /* ---------- Hero ---------- */
 
 .hero {
@@ -425,6 +437,19 @@
 }
 
 @media (max-width: 520px) {
+  .topbarInner {
+    gap: 12px;
+  }
+
+  .brand {
+    font-size: 21px;
+  }
+
+  .topbarLinks a {
+    padding: 5px 8px;
+    font-size: 14px;
+  }
+
   .heroInner {
     padding-top: 48px;
     padding-bottom: 56px;

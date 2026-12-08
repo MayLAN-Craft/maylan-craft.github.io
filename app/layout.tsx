@@ -20,7 +20,7 @@ const pixel = localFont({
 });
 
 const description =
-  "Приватный ванильный сервер Minecraft без приватов, частых вайпов и pay-to-win. Голосовой чат, 3D-карта мира, кланы. Вход по заявке.";
+  "Приватный ванильный сервер Minecraft 26.4+ на Fabric без приватов, частых вайпов и pay-to-win. Голосовой чат, 3D-карта мира, дейстрики и единый чат с Discord и Telegram. Вход по заявке.";
 
 export const metadata: Metadata = {
   title: "Maylan Craft — приватный ванильный сервер Minecraft",

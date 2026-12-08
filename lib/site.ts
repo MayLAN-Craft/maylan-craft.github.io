@@ -1,4 +1,5 @@
 export const links = {
+  season3: "https://maylan.ru/3rd-season/",
   discord: "https://discord.gg/vW5V8bKhve",
   telegram: "https://t.me/maylancraft_bot",
   map: "https://maylan.dynmap.xyz/",
@@ -6,6 +7,16 @@ export const links = {
   rules: "https://maylan.ru/docs/rules/",
   faq: "https://maylan.ru/docs/faq/",
   voiceChatInstall: "https://modrepo.de/minecraft/voicechat/wiki/installation",
+} as const;
+
+export const seasonBanner = {
+  badge: "Сезон 3",
+  eyebrow: "Старт 8 декабря 2026 · Minecraft 26.4 Deep Freeze",
+  title: "Третий сезон уже стартовал",
+  text: "Переход на Fabric, единый чат с Discord и Telegram, дейстрики, система MDP, новые достижения BACAP 1.22 и временные ивенты.",
+  highlights: ["Minecraft 26.4", "Fabric", "MaylanChat", "Дейстрики", "MDP", "BACAP 1.22"],
+  cta: "Что нового в 3 сезоне",
+  href: links.season3,
 } as const;
 
 export const pillars = [
@@ -35,19 +46,19 @@ const doc = (path: string) => `${links.wiki}features/${path}/`;
 
 export const mechanics = [
   {
-    title: "Голосовой чат",
-    text: "Simple Voice Chat: слышно тех, кто рядом, как в жизни.",
-    href: doc("simple-voice-chat"),
+    title: "Единый чат",
+    text: "MaylanChat: головы игроков, таблист по измерениям и общий чат Minecraft ↔ Discord ↔ Telegram с привязкой /link.",
+    href: doc("chat"),
   },
   {
-    title: "3D-карта мира",
-    text: "BlueMap в браузере: игроки в реальном времени и ваши метки с табличек.",
-    href: doc("map"),
+    title: "Дейстрики",
+    text: "Серии дней подряд на сервере с цветными значками у ника, заморозкой и топом /daystreak top.",
+    href: doc("daystreaks"),
   },
   {
-    title: "Кланы",
-    text: "Общий чат, отмеченные территории и уведомления о незваных гостях.",
-    href: doc("clans"),
+    title: "1000+ достижений",
+    text: "Пак BACAP с двенадцатью вкладками новых достижений, опытом и коллекционными трофеями в награду.",
+    href: doc("advancements"),
   },
   {
     title: "Проверка на гриф",
@@ -55,29 +66,29 @@ export const mechanics = [
     href: doc("core-protect"),
   },
   {
+    title: "Система MDP",
+    text: "Фоновый анализ честности игры вместо обычного античита: без лагов, отбрасываний и поломанных механик.",
+    href: doc("mdp"),
+  },
+  {
+    title: "Голосовой чат",
+    text: "Simple Voice Chat: слышно тех, кто рядом, плюс приватные групповые каналы.",
+    href: doc("simple-voice-chat"),
+  },
+  {
     title: "Кастомная музыка",
-    text: "Загружайте свои треки на пластинки, козьи рога и головы — их слышно через голосовой чат.",
+    text: "AudioPlayer: загружайте свои .mp3/.wav треки на пластинки, козьи рога и головы через /audioplayer.",
     href: doc("custom-discs"),
   },
   {
-    title: "Позы",
-    text: "Сесть, лечь, поползти или прокатиться на друге: /sit, /lay, /crawl.",
-    href: doc("poses"),
+    title: "3D-карта мира",
+    text: "BlueMap в браузере: игроки в реальном времени и ваши метки с табличек.",
+    href: doc("map"),
   },
   {
     title: "Скины",
-    text: "Любой скин по нику или из своего PNG — его видят все игроки.",
+    text: "Любой скин по нику, своей ссылке PNG или из меню /skins — его видят все игроки.",
     href: doc("skins"),
-  },
-  {
-    title: "Статистика и топ",
-    text: "Время в игре, смерти и очки достижений: /stats и таблицы лидеров /top.",
-    href: doc("top"),
-  },
-  {
-    title: "1000+ достижений",
-    text: "Двенадцать вкладок новых достижений с опытом и трофеями в награду.",
-    href: doc("advancements"),
   },
 ] as const;
 
@@ -99,8 +110,8 @@ export const faq = [
     a: "Нет. Это классическая песочница, RP-зоны появляются только по желанию игроков.",
   },
   {
-    q: "Почему Paper? Редстоун не сломается?",
-    a: "На Paper есть нужные серверу плагины, а механика редстоуна всё ближе к ванильной. Если схема не работает — напишите админу, настройки ядра можно поправить.",
+    q: "Почему Fabric, а не Paper?",
+    a: "Fabric сохраняет оригинальные ванильные механики сервера: все фермы и редстоун-схемы работают на 100%, в отличие от Paper. Ставить моды на клиент при этом не требуется.",
   },
   {
     q: "Какие моды можно ставить?",

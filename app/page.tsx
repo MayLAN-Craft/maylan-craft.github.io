@@ -2,6 +2,7 @@ import Image from "next/image";
 import { OnlineStatus } from "@/components/OnlineStatus";
 import { OreButton } from "@/components/OreButton";
 import { Panorama } from "@/components/Panorama";
+import { SeasonBanner } from "@/components/SeasonBanner";
 import { faq, links, mechanics, pillars } from "@/lib/site";
 import logo from "@/public/logo.png";
 import styles from "./page.module.css";
@@ -29,6 +30,14 @@ export default function Home() {
             ))}
           </nav>
           <div className={styles.topbarLinks}>
+            <a
+              href={links.season3}
+              className={styles.seasonLink}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              3 сезон
+            </a>
             <a href={links.map} target="_blank" rel="noopener noreferrer">
               Карта
             </a>
@@ -54,8 +63,9 @@ export default function Home() {
             </h1>
             <p className={styles.splash}>Промасливаем!</p>
             <p className={styles.lead}>
-              Приватный ванильный сервер Minecraft для игры в&nbsp;компании. Без&nbsp;приватов,
-              частых вайпов и&nbsp;доната — вход только по&nbsp;заявке.
+              Приватный ванильный сервер Minecraft&nbsp;26.4+ на&nbsp;Fabric для игры
+              в&nbsp;компании. Без&nbsp;приватов, частых вайпов и&nbsp;доната — вход только
+              по&nbsp;заявке.
             </p>
 
             <OnlineStatus />
@@ -70,6 +80,8 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <SeasonBanner />
 
         <section id="about" className={styles.section}>
           <div className={styles.sectionHead}>
@@ -93,7 +105,10 @@ export default function Home() {
         <section id="mechanics" className={styles.section}>
           <div className={styles.sectionHead}>
             <h2>Немного сверх ванили</h2>
-            <p>Плагины, которые не ломают баланс, а&nbsp;делают игру вместе удобнее.</p>
+            <p>
+              Серверные моды и&nbsp;датапаки, которые не&nbsp;ломают баланс, а&nbsp;делают игру
+              вместе удобнее.
+            </p>
           </div>
           <ul className={styles.mechanics}>
             {mechanics.map((m) => (
@@ -199,6 +214,9 @@ export default function Home() {
         <div className={styles.footerInner}>
           <p>© 2026 Maylan Craft</p>
           <nav aria-label="Ссылки">
+            <a href={links.season3} target="_blank" rel="noopener noreferrer">
+              3 сезон
+            </a>
             <a href={links.discord} target="_blank" rel="noopener noreferrer">
               Discord
             </a>
